@@ -48,7 +48,7 @@ class _MainScreenState extends State<MainScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: theme.background,
+        backgroundColor: theme.surface,
         elevation: 0,
         bottomOpacity: 0,
         title: Text(

@@ -75,7 +75,7 @@ class _NoteState extends State<Note> with SingleTickerProviderStateMixin {
     return Scaffold(
       appBar: (widget.isEdit)
           ? AppBar(
-              backgroundColor: theme.background,
+              backgroundColor: theme.surface,
               elevation: 0,
               bottomOpacity: 0,
               automaticallyImplyLeading: false,
@@ -90,7 +90,7 @@ class _NoteState extends State<Note> with SingleTickerProviderStateMixin {
                   width: 40,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(360),
-                    color: Colors.grey.withOpacity(0.3),
+                    color: Colors.grey.withValues(alpha: 0.3),
                   ),
                   child: const Center(child: Icon(Icons.arrow_back)),
                 ),
@@ -129,7 +129,7 @@ class _NoteState extends State<Note> with SingleTickerProviderStateMixin {
                       Container(
                         padding: const EdgeInsets.all(4),
                         decoration: BoxDecoration(
-                            color: Colors.grey.withOpacity(0.2),
+                            color: Colors.grey.withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(360)),
                         width: animation!.value * 2 + 58,
                         child: Stack(
@@ -137,7 +137,7 @@ class _NoteState extends State<Note> with SingleTickerProviderStateMixin {
                             Positioned(
                                 left: animation!.value,
                                 child: btn(theme, Icons.camera,
-                                    Colors.grey.withOpacity(0.3), () async {
+                                    Colors.grey.withValues(alpha: 0.3), () async {
                                     //Taking images from camera
                                   XFile? cameraImage = await picker.pickImage(
                                       source: ImageSource.camera);
@@ -147,7 +147,7 @@ class _NoteState extends State<Note> with SingleTickerProviderStateMixin {
                             Positioned(
                                 left: (animation!.value) * 2,
                                 child: btn(theme, Icons.photo,
-                                    Colors.grey.withOpacity(0.3), () async {
+                                    Colors.grey.withValues(alpha: 0.3), () async {
                                   //Taking images from gallery
                                   List<XFile> galleryImages =
                                       await picker.pickMultiImage();

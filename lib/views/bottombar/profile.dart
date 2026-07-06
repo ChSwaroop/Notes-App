@@ -50,7 +50,7 @@ class _ProfileState extends State<Profile> {
                 GestureDetector(
                   onTap: () {
                     showModalBottomSheet(
-                        backgroundColor: theme.background,
+                        backgroundColor: theme.surface,
                         context: context,
                         builder: (BuildContext context) {
                           return StatefulBuilder(builder:
@@ -67,7 +67,7 @@ class _ProfileState extends State<Profile> {
                     width: 150,
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(360),
-                        color: Colors.grey.withOpacity(0.5)),
+                        color: Colors.grey.withValues(alpha: 0.5)),
                     child: isProfilePresent
                         ? ClipRRect(
                             borderRadius: BorderRadius.circular(360),
@@ -171,7 +171,7 @@ class _ProfileState extends State<Profile> {
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(360),
-                      color: Colors.grey.withOpacity(0.3)),
+                      color: Colors.grey.withValues(alpha: 0.3)),
                   child: icon),
               const SizedBox(
                 width: 10,
@@ -202,7 +202,7 @@ class _ProfileState extends State<Profile> {
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(360),
-                  color: Colors.grey.withOpacity(0.3)),
+                  color: Colors.grey.withValues(alpha: 0.3)),
               child: Icon(icon)),
         ),
         Text(txt)

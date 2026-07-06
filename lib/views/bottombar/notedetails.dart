@@ -54,7 +54,7 @@ class _DetailsState extends State<Details> with SingleTickerProviderStateMixin {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: theme.background,
+        backgroundColor: theme.surface,
         elevation: 0,
         bottomOpacity: 0,
         automaticallyImplyLeading: false,
@@ -69,7 +69,7 @@ class _DetailsState extends State<Details> with SingleTickerProviderStateMixin {
             width: 40,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(360),
-              color: Colors.grey.withOpacity(0.3),
+              color: Colors.grey.withValues(alpha: 0.3),
             ),
             child: const Center(child: Icon(Icons.arrow_back)),
           ),
@@ -116,7 +116,7 @@ class _DetailsState extends State<Details> with SingleTickerProviderStateMixin {
                     Container(
                       padding: const EdgeInsets.all(4),
                       decoration: BoxDecoration(
-                          color: Colors.grey.withOpacity(0.2),
+                          color: Colors.grey.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(360)),
                       width: animation!.value *
                               ((widget.data.containsKey('sharedby')) ? 1 : 2) +
@@ -128,7 +128,7 @@ class _DetailsState extends State<Details> with SingleTickerProviderStateMixin {
                               : Positioned(
                                   left: animation!.value,
                                   child: btn(theme, Icons.edit,
-                                      Colors.grey.withOpacity(0.3), () {
+                                      Colors.grey.withValues(alpha: 0.3), () {
                                     Navigator.push(
                                         context,
                                         MaterialPageRoute(
@@ -143,7 +143,7 @@ class _DetailsState extends State<Details> with SingleTickerProviderStateMixin {
                                       ? 1
                                       : 2),
                               child: btn(theme, Icons.ios_share_outlined,
-                                  Colors.grey.withOpacity(0.3), () async {
+                                  Colors.grey.withValues(alpha: 0.3), () async {
                                 setState(() {
                                   isInfo = true;
                                 });
@@ -153,7 +153,7 @@ class _DetailsState extends State<Details> with SingleTickerProviderStateMixin {
                                 });
                                 //bottom sheet for display for sharing the note
                                 showModalBottomSheet(
-                                    backgroundColor: theme.background,
+                                    backgroundColor: theme.surface,
                                     context: context,
                                     builder: (BuildContext context) {
                                       return StatefulBuilder(

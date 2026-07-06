@@ -10,8 +10,6 @@ ThemeData lightMode = ThemeData(
         onSecondary: Color.fromARGB(255, 255, 224, 123),
         error: Colors.red,
         onError: Colors.red,
-        background: Color(0xFFF6ECC9),
-        onBackground: Colors.black,
         surface: Colors.white,
         onSurface: Colors.black));
 
@@ -24,9 +22,7 @@ ThemeData darkMode = ThemeData(
     secondary: Color(0xFF2C2C2C), 
     onSecondary: Color(0xFFCCCCCC),
     error: Colors.red,
-    onError: Colors.red,
-    background: Color(0xFF1C1C1C), 
-    onBackground: Color(0xFFCCCCCC), 
+    onError: Colors.red, 
     surface: Color(0xFF2C2C2C),
     onSurface: Color(0xFFCCCCCC), 
   ),

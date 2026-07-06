@@ -40,7 +40,7 @@ class _SignState extends State<Sign> with SingleTickerProviderStateMixin{
     return SafeArea(
       child: Scaffold(
         appBar: AppBar(
-          backgroundColor: theme.background,
+          backgroundColor: theme.surface,
           elevation: 0,
           bottomOpacity: 0,
         ),

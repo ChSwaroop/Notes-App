@@ -20,14 +20,14 @@ class _OnBoardingState extends State<OnBoarding> {
     double width = MediaQuery.of(context).size.width;
 
     return Scaffold(
-      backgroundColor: theme.background,
+      backgroundColor: theme.surface,
       appBar: AppBar(
         title: Text("NOTES" , style: h1textStyle.copyWith(
           color: theme.primary,
           letterSpacing: 2
         ),),
         centerTitle: true,
-        backgroundColor: theme.background,
+        backgroundColor: theme.surface,
         elevation: 0,
       ),
       body: Padding(

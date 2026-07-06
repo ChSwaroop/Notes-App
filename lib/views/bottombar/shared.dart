@@ -100,7 +100,7 @@ class _SharedNotesState extends State<SharedNotes> {
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 15, vertical: 5),
                                       decoration: BoxDecoration(
-                                          color: Colors.grey.withOpacity(0.3),
+                                          color: Colors.grey.withValues(alpha: 0.3),
                                           borderRadius:
                                               BorderRadius.circular(360)),
                                       child: Text(
@@ -152,7 +152,7 @@ class _SharedNotesState extends State<SharedNotes> {
                                     width: 50,
                                     padding: const EdgeInsets.all(5),
                                     decoration: BoxDecoration(
-                                        color: Colors.grey.withOpacity(0.3),
+                                        color: Colors.grey.withValues(alpha: 0.3),
                                         borderRadius:
                                             BorderRadius.circular(360)),
                                     child: const Icon(Icons.delete),
