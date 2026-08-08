@@ -1,7 +1,10 @@
 //om
+import 'package:cloudinary_flutter/cloudinary_context.dart';
+import 'package:cloudinary_url_gen/cloudinary.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:notes/constants.dart';
 import 'package:notes/firebase_options.dart';
 import 'package:notes/provider/themeprovider.dart';
 import 'package:notes/views/splashScreen.dart';
@@ -17,6 +20,7 @@ void main() async{
     options: DefaultFirebaseOptions.currentPlatform
   );
 
+  CloudinaryContext.cloudinary = Cloudinary.fromCloudName(cloudName: cloudName);
   //Entry point
   runApp( 
     //Registering and listening to provider changes

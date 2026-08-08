@@ -1,5 +1,6 @@
 // ignore_for_file: non_constant_identifier_names
 
+import 'package:cloudinary_flutter/image/cld_image.dart';
 import 'package:flutter/material.dart';
 import 'package:notes/views/displaynotes.dart';
 import 'package:notes/util/reuse.dart';
@@ -94,6 +95,12 @@ class _HomeScreenState extends State<HomeScreen>
               NotesList(searchString: searchString, category: 'other'),
             ],
           )),
+          // Text("Hello world!!!"),
+          // SizedBox(height: 20),
+
+          // CldImageWidget(
+          //   publicId: 'main-sample',
+          // )
         ]),
       ),
     );

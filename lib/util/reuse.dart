@@ -1,6 +1,7 @@
 // ignore_for_file: non_constant_identifier_names
 
 import 'dart:io';
+import 'package:cloudinary_flutter/image/cld_image.dart';
 import 'package:flutter/material.dart';
 import 'package:notes/util/styles.dart';
 import 'package:shimmer/shimmer.dart';
@@ -96,6 +97,10 @@ class Reusable {
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2, mainAxisSpacing: 5, crossAxisSpacing: 5),
           itemBuilder: (context, ind) {
+
+            if(isUploadedFiles)
+            debugPrint("image path: " + file[ind]);
+
             return Card(
                 elevation: 10,
                 shape: RoundedRectangleBorder(borderRadius: radius),
@@ -112,14 +117,7 @@ class Reusable {
                         child: ClipRRect(
                           borderRadius: radius,
                           child: (isUploadedFiles)
-                              ? Image.network(
-                                  file[ind],
-                                  fit: BoxFit.cover,
-                                  errorBuilder: ((context, error, stackTrace) {
-                                    return const Center(
-                                        child: Text('Image Not found'));
-                                  }),
-                                )
+                              ? CldImageWidget(publicId: file[ind] , fit: BoxFit.cover,)
                               : Image.file(
                                   fit: BoxFit.cover,
                                   File(file[ind].path),

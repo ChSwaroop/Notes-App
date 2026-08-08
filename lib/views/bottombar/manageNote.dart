@@ -7,6 +7,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:notes/DBreop/CRUDrepo.dart';
+import 'package:notes/services/cloudinary.dart';
 import 'package:notes/util/reuse.dart';
 import 'package:notes/util/styles.dart';
 
@@ -67,6 +68,8 @@ class _NoteState extends State<Note> with SingleTickerProviderStateMixin {
       controller!.forward();
     }
   }
+
+  CloudinaryService cloudinaryService = CloudinaryService();
 
   @override
   Widget build(BuildContext context) {
@@ -185,22 +188,32 @@ class _NoteState extends State<Note> with SingleTickerProviderStateMixin {
                               isLoading = true;
                             });
                             try {
-                              List<String> URLs = [];
-                              //Generating URL's for the images selected by the user.
-                              for (int i = 0; i < file.length; i++) {
-                                Reference image = folder.child(DateTime.now()
-                                        .millisecondsSinceEpoch
-                                        .toString() +
-                                    i.toString());
-                                await image.putFile(File(file[i].path));
-                                URLs.add(await image.getDownloadURL());
-                              }
+                              final urls = await cloudinaryService.uploadMultipleImages(file);
 
                               setState(() {
-                                uploadImages.addAll(URLs);
+                                uploadImages.addAll(urls);
                               });
-                            } catch (e) {
-                              debugPrint(e.toString());
+
+                              if (file.isNotEmpty && urls.isEmpty) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Upload returned no URLs'),
+                                    duration: Duration(seconds: 6),
+                                  ),
+                                );
+                              }
+                            } catch (e, st) {
+                              debugPrint('Upload error: $e\n$st');
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text('Upload failed: $e'),
+                                  duration: const Duration(seconds: 10),
+                                ),
+                              );
+                              setState(() {
+                                isLoading = false;
+                              });
+                              return;
                             }
 
                             Map<String, dynamic> data = {
