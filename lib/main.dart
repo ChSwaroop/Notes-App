@@ -9,6 +9,7 @@ import 'package:notes/firebase_options.dart';
 import 'package:notes/provider/themeprovider.dart';
 import 'package:notes/views/splashScreen.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 void main() async{
 
@@ -19,8 +20,12 @@ void main() async{
     //the default options class is available in firebase options file , the current platform gives the platform on which our app is running
     options: DefaultFirebaseOptions.currentPlatform
   );
+  await dotenv.load();
+  final apikey = dotenv.get('CLOUDINARY_API_KEY');
 
   CloudinaryContext.cloudinary = Cloudinary.fromCloudName(cloudName: cloudName);
+  //not using the api key in the code base currently.
+  debugPrint('apikey: ' + apikey );
   //Entry point
   runApp( 
     //Registering and listening to provider changes
